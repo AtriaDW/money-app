@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Money</title>
+  <meta name="theme-color" content="#14532d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Money">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- First start -->
+  <section id="setup" hidden>
+    <h1>Set up your pots</h1>
+    <p class="hint">A pot is like an envelope. Type how much money is in each one right now.</p>
+    <div id="setup-rows"></div>
+    <button type="button" class="link" id="setup-add">+ Add pot</button>
+    <button type="button" class="primary big" id="setup-start">Start</button>
+    <p class="hint">Your numbers stay on this phone only.</p>
+  </section>
+
+  <!-- Main screen -->
+  <section id="main" hidden>
+    <header class="top">
+      <div>
+        <div class="label">Total</div>
+        <div class="total" id="total"></div>
+      </div>
+      <button type="button" class="icon" id="open-menu" aria-label="Menu">⋯</button>
+    </header>
+
+    <div class="pots" id="pots"></div>
+
+    <form id="add-form" class="card add" autocomplete="off">
+      <div class="sign-toggle" role="group" aria-label="Money in or out">
+        <button type="button" data-sign="out" class="on">− Out</button>
+        <button type="button" data-sign="in">+ In</button>
+      </div>
+      <div class="row">
+        <input id="add-amount" class="amount" inputmode="decimal" placeholder="0.00" aria-label="Amount">
+        <input id="add-note" placeholder="What for? (bakery…)" aria-label="Note">
+      </div>
+      <div class="row">
+        <select id="add-pot" aria-label="Pot"></select>
+        <button type="submit" class="primary" id="add-btn" disabled>Add</button>
+      </div>
+    </form>
+
+    <button type="button" class="secondary wide" id="open-move">⇄ Move money between pots</button>
+
+    <div class="month">
+      <button type="button" class="icon" id="prev-month" aria-label="Previous month">‹</button>
+      <div class="month-mid">
+        <div class="month-name" id="month-name"></div>
+        <div class="month-sums"><span class="in" id="month-in"></span> <span class="out" id="month-out"></span></div>
+      </div>
+      <button type="button" class="icon" id="next-month" aria-label="Next month">›</button>
+    </div>
+
+    <ul class="list" id="list"></ul>
+  </section>
+
+  <!-- Sheets -->
+  <dialog id="sheet"><form method="dialog" id="sheet-body"></form></dialog>
+  <input type="file" id="restore-file" accept=".json,application/json" hidden>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
